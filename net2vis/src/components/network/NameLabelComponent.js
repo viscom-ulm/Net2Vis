@@ -11,6 +11,7 @@ const NameLabelComponent = ({
   layer,
   edges,
   features_above,
+  rotate = false,
 }) => {
   const y_diff = [
     (extreme_dimensions.max_size - layer_height[0]) / 2,
@@ -32,8 +33,15 @@ const NameLabelComponent = ({
   }
   let y = Math.max(y_pos[0], y_pos[1]);
   y = features_above ? y + 12 + 5 : y;
+  const label_y = y + 5 + (rotate ? 0 : 12);
   return (
-    <text textAnchor="middle" x={x} y={y + 5 + 12} fontSize="12">
+    <text
+      textAnchor={rotate ? "start" : "middle"}
+      x={x}
+      y={label_y}
+      fontSize="12"
+      transform={rotate ? `rotate(90 ${x} ${label_y})` : undefined}
+    >
       {name}
     </text>
   );
@@ -48,6 +56,7 @@ NameLabelComponent.propTypes = {
   layer: PropTypes.object.isRequired,
   edges: PropTypes.array.isRequired,
   features_above: PropTypes.bool.isRequired,
+  rotate: PropTypes.bool,
 };
 
 export default NameLabelComponent;
