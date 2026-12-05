@@ -17,6 +17,9 @@ export default function preferencesReducer(
           description: "Name Label",
         };
       }
+      if (prefs.rotate_name_labels === undefined) {
+        prefs.rotate_name_labels = { ...initialState.preferences.rotate_name_labels };
+      }
       if (prefs.channels_first === undefined) {
         prefs.channels_first = {
           value: false,

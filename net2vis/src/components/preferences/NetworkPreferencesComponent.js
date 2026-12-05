@@ -150,6 +150,12 @@ class NetworkPreferences extends React.Component {
     this.props.actions.updatePreferences(preferences, this.props.id);
   };
 
+  toggleNameLabelRotation = () => {
+    var preferences = this.props.preferences;
+    preferences.rotate_name_labels.value = !preferences.rotate_name_labels.value;
+    this.props.actions.updatePreferences(preferences, this.props.id);
+  };
+
   // Toggle the display of Colors
   toggleSplits = (e) => {
     var preferences = this.props.preferences;
@@ -269,6 +275,14 @@ class NetworkPreferences extends React.Component {
               description={this.props.preferences.show_name.description}
               action={this.toggleNameLabel}
             />
+            {this.props.preferences.show_name.value && (
+              <InputField
+                value={this.props.preferences.rotate_name_labels.value}
+                type={this.props.preferences.rotate_name_labels.type}
+                description={this.props.preferences.rotate_name_labels.description}
+                action={this.toggleNameLabelRotation}
+              />
+            )}
             <InputField
               value={this.props.preferences.add_splitting.value}
               type={this.props.preferences.add_splitting.type}
