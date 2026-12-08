@@ -214,6 +214,7 @@ class Layer extends React.Component {
               layer={this.props.layer}
               edges={this.props.edges}
               features_above={this.props.preferences.show_features.value}
+              rotate={this.props.preferences.rotate_name_labels.value}
             />
           )}
         </g>

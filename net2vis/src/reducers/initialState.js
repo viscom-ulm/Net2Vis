@@ -73,6 +73,11 @@ export default {
       type: "switch",
       description: "Name Label",
     },
+    rotate_name_labels: {
+      value: false,
+      type: "switch",
+      description: "Rotate Name Labels",
+    },
     add_splitting: {
       value: false,
       type: "switch",
