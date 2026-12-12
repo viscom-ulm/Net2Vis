@@ -108,12 +108,19 @@ class Layer extends React.Component {
       dimensions,
       this.props.preferences.channels_first.value
     ); // Calculate the height of the Layer
-    const pathData = paths.calculateGlyphPath(
+    const glyphArgs = [
       extreme_dimensions,
       layer_height,
       this.props.layer,
-      this.props.edges
-    ); // Calculate the Path of the Layer
+      this.props.edges,
+    ];
+    const rectangle = set.rectangular === true
+      ? paths.calculateRectangularGlyph(...glyphArgs)
+      : null;
+    const pathData = rectangle
+      ? rectangle.path
+      : paths.calculateGlyphPath(...glyphArgs);
+    const rectangularBottom = rectangle ? rectangle.bottom : undefined;
     const tooltipRef = React.createRef(); // Reference for the Tooltip
     const properties_object = this.props.layer.layer.properties.properties; // Get the layer Properties
     const features = this.props.preferences.channels_first.value
@@ -203,6 +210,7 @@ class Layer extends React.Component {
               extreme_dimensions={extreme_dimensions}
               layer={this.props.layer}
               edges={this.props.edges}
+              glyphBottom={rectangularBottom}
             />
           )}
           {this.props.preferences.show_name.value && (
@@ -213,6 +221,7 @@ class Layer extends React.Component {
               extreme_dimensions={extreme_dimensions}
               layer={this.props.layer}
               edges={this.props.edges}
+              glyphBottom={rectangularBottom}
               features_above={this.props.preferences.show_features.value}
               rotate={this.props.preferences.rotate_name_labels.value}
             />

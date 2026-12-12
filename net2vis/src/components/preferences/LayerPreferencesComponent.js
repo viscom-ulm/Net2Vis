@@ -8,6 +8,7 @@ import * as actions from "../../actions";
 import { Typography } from "@mui/material";
 
 import InputField from "../input/InputField";
+import LayerShapeField from "./LayerShapeField";
 
 // Component for displaying the Preferences of the Visualization
 class LayerPreferences extends React.Component {
@@ -99,6 +100,7 @@ class LayerPreferences extends React.Component {
               description={"Layer Alias"}
               action={this.handleAliasChange}
             />
+            <LayerShapeField />
             {!this.props.preferences.no_colors.value && (
               <InputField
                 value={this.props.color_mode.selection}
