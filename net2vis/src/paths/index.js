@@ -27,6 +27,46 @@ export function calculateGlyphPath(
   }
 }
 
+export function calculateRectangularGlyph(
+  extreme_dimensions,
+  layer_height,
+  layer,
+  edges
+) {
+  const center = extreme_dimensions.max_size / 2;
+  const inputPositions = reducePosition(getIncomingEdges(layer, edges));
+  const outputPositions = reducePosition(getOutgoingEdges(layer, edges));
+
+  // The straight portions of all connections must reach the rectangle.
+  const top = center + Math.min(
+    Math.min(layer.y, ...inputPositions) - layer.y - layer_height[0] / 2,
+    Math.min(layer.y, ...outputPositions) - layer.y - layer_height[1] / 2
+  );
+  const bottom = center + Math.max(
+    Math.max(layer.y, ...inputPositions) - layer.y + layer_height[0] / 2,
+    Math.max(layer.y, ...outputPositions) - layer.y + layer_height[1] / 2
+  );
+
+  return {
+    path: calculateTrivialPath([top, top, bottom, bottom], layer.width),
+    bottom,
+  };
+}
+
+export function calculateGlyphBottom(extreme_dimensions, layer_height, layer, edges) {
+  const center = extreme_dimensions.max_size / 2;
+  const [input, output] = layer_height.map((height) => center + height / 2);
+  if (layer.layer.properties.input.length > 1) {
+    const positions = reducePosition(getIncomingEdges(layer, edges));
+    return Math.max(output, input + Math.max(...positions) - layer.y);
+  }
+  if (layer.layer.properties.output.length > 1) {
+    const positions = reducePosition(getOutgoingEdges(layer, edges));
+    return Math.max(input, output + Math.max(...positions) - layer.y);
+  }
+  return Math.max(input, output);
+}
+
 // Trivial Layer
 function calculateTrivialPath(y_pos, layer_width) {
   var pathData = "M 0 " + y_pos[0]; // Move to initial Location

@@ -541,6 +541,7 @@ export function setColorGenerationMode(mode, layerTypes, network, id) {
       alias: layerTypes[i].alias,
       texture: layerTypes[i].texture,
       hidden: layerTypes[i].hidden,
+      rectangular: layerTypes[i].rectangular,
     };
     layTypes[i] = layType;
   }

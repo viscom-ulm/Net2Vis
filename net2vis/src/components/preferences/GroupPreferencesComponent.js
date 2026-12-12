@@ -8,6 +8,7 @@ import * as actions from "../../actions";
 import { Typography } from "@mui/material";
 
 import InputField from "../input/InputField";
+import LayerShapeField from "./LayerShapeField";
 
 import * as removal from "../../groups/Removal";
 import * as activation from "../../groups/Activation";
@@ -103,6 +104,7 @@ class GroupPreferences extends React.Component {
               description={"Layer Alias"}
               action={this.handleAliasChange}
             />
+            <LayerShapeField />
             {!this.props.preferences.no_colors.value && (
               <InputField
                 value={this.props.color_mode.selection}
