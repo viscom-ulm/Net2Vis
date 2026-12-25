@@ -14,6 +14,11 @@ def translate_onnx(file):
     onnx_model = onnx.load(file)
     onnx_model = shape_inference.infer_shapes(onnx_model)
     graph = Graph()
+    # Node names are optional in ONNX. Layers are linked by name, so unnamed
+    # nodes get the name of their first output, which is unique in the graph.
+    for node in onnx_model.graph.node:
+        if not node.name:
+            node.name = node.output[0]
     previous_node = ''
     for index, node in enumerate(onnx_model.graph.node):
         if index >= 0:
