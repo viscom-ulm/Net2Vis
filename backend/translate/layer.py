@@ -16,21 +16,17 @@ class Layer:
 
     @classmethod
     def from_keras(cls, class_name, name, layer):
+        inputs = layer.get_input_at(0)
+        outputs = layer.get_output_at(0)
+        # Layers with several inputs or outputs return a list of tensors.
+        if isinstance(inputs, list):
+            inputs = inputs[0]
+        if isinstance(outputs, list):
+            outputs = outputs[0]
         dimensions = {
-            'in': 0,
-            'out': layer.get_output_at(0).get_shape().as_list()[1:]
+            'in': inputs.get_shape().as_list()[1:],
+            'out': outputs.get_shape().as_list()[1:]
         }
-        if isinstance(layer.get_input_at(0), list):
-            dimensions['in'] = layer.get_input_at(
-                0)[0].get_shape().as_list()[1:]
-        else:
-            dimensions['in'] = layer.get_input_at(0).get_shape().as_list()[1:]
-        if isinstance(layer.get_output_at(0), list):
-            dimensions['out'] = layer.get_output_at(
-                0)[0].get_shape().as_list()[1:]
-        else:
-            dimensions['out'] = layer.get_output_at(
-                0).get_shape().as_list()[1:]
         return cls(class_name, name, dimensions)
 
     @classmethod
